@@ -1,0 +1,16 @@
+---
+- name: Изменение имени виртуальной машины (hostname)
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Обновление кэша apt и установка стандартных пакетов
+  ansible.builtin.apt:
+    name:
+      - net-tools
+      - dnsutils
+      - wget
+      - curl
+      - mc
+      - rsync
+    state: present
+    update_cache: yes

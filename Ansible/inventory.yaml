@@ -1,0 +1,22 @@
+---
+linux:
+  children:
+    proxy:
+      hosts:
+        vm-1:
+          ansible_host: 84.201.132.14
+    backends:
+      hosts:
+        vm-2:
+          ansible_host: 51.250.92.247
+          internal_ip: 192.168.10.31
+        vm-3:
+          ansible_host: 62.84.117.145
+          internal_ip: 192.168.10.25
+  vars:
+    ansible_user: "ubuntu"
+    ansible_port: 22
+    connection_protocol: ssh
+    ansible_become: true
+    ansible_become_user: root
+    ansible_become_method: sudo

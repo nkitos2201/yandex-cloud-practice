@@ -1,0 +1,29 @@
+---
+- name: Установка Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Удаление стандартного конфига Nginx
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Копирование конфигурации прокси на порт 3000
+  ansible.builtin.template:
+    src: proxy.conf.j2
+    dest: /etc/nginx/sites-available/proxy.conf
+    mode: '0644'
+
+- name: Активация конфигурации прокси
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/proxy.conf
+    dest: /etc/nginx/sites-enabled/proxy.conf
+    state: link
+
+- name: Перезапуск и включение Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: restarted
+    enabled: yes

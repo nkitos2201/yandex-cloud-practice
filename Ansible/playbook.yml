@@ -1,0 +1,15 @@
+---
+- name: Базовая настройка всех виртуальных машин
+  hosts: linux
+  roles:
+    - default_packages
+
+- name: Настройка отдающего Nginx на бэкендах
+  hosts: backends
+  roles:
+    - nginx_backend
+
+- name: Настройка проксирующего Nginx на первой машине
+  hosts: proxy
+  roles:
+    - nginx_proxy
